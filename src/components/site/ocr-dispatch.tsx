@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import ribbonImg from "@/assets/ribbon.png";
 import { OPEN_POSITIONS } from "@/components/site/open-positions";
+import { mndLink, vriLink } from "@/data/partner-links";
 
 const DISPATCH_SPOTLIGHT = {
   category: "Spotlight",
@@ -8,8 +9,7 @@ const DISPATCH_SPOTLIGHT = {
   title:
     "OCR welcomes Vitalant Research Institute as its newest research development partner",
   desc: "Our partnership begins in January 2027. We look forward to working with the institute’s researchers, who study how to protect blood donors’ health and make transfusions safer for patients.",
-  href: "https://research.vitalant.org/",
-  linkLabel: "Visit Vitalant Research Institute",
+  ...vriLink,
 } as const;
 
 /* Newest first — the top items get full cards, the rest collapse into brief rows. */
@@ -19,6 +19,7 @@ const DISPATCH_ITEMS = [
     date: "Nov 2026",
     title: "OCR partners with Mechanisms of Neurological Disorders on research development",
     desc: "OCR is partnering with MND on a one-year pilot that gives investigators priority access to Specific Aims development and review, with support also available for R01 and equivalent applications. The collaboration is designed to strengthen MND grant submissions and test a model centered on early framing support.",
+    ...mndLink,
   },
   {
     category: "Open role",

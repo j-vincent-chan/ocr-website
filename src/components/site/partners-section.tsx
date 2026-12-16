@@ -1,5 +1,6 @@
 import { useState } from "react";
 import heroImg from "@/assets/hero-collab.jpg";
+import { mndLink, vriLink } from "@/data/partner-links";
 
 const PARTNERS = [
   {
@@ -67,6 +68,7 @@ const PARTNERS = [
   },
   {
     n: "Mechanisms of Neurological Disorders",
+    link: mndLink,
     c: "oklch(0.6 0.13 160)",
     since: 2026,
     description:
@@ -82,6 +84,17 @@ const PARTNERS = [
       "With IHA, OCR provides embedded research development and project management for aging-focused cohorts, trials, and center grants — helping teams move faster from pilot data to fundable programs.",
     services: ["Research development", "Project management", "Faculty outreach", "Community management"],
     proof: "New partnership is already generating earlier-than-expected requests for support.",
+  },
+  {
+    n: "Vitalant Research Institute",
+    link: vriLink,
+    c: "oklch(0.57 0.19 15)",
+    since: 2027,
+    sinceLabel: "Partner from January 2027",
+    description:
+      "OCR will work with Vitalant Research Institute (VRI) investigators to develop research proposals.",
+    services: ["Research development"],
+    proof: "VRI researchers study blood safety, donor health and how transfusions affect patients.",
   },
 ] as const;
 
@@ -163,7 +176,7 @@ export function PartnersSection() {
                   </div>
                   <div className="flex shrink-0 items-center gap-4">
                     <span className="text-xs text-muted-foreground uppercase tracking-widest">
-                      Partner since {p.since}
+                      {"sinceLabel" in p ? p.sinceLabel : `Partner since ${p.since}`}
                     </span>
                     <span
                       className={`flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 text-ink/60 transition-transform duration-300 ${
@@ -181,6 +194,7 @@ export function PartnersSection() {
                   role="region"
                   aria-labelledby={`partner-trigger-${i}`}
                   aria-hidden={!isOpen}
+                  inert={!isOpen}
                   className={`grid motion-safe:transition-[grid-template-rows] motion-safe:duration-300 motion-safe:ease-out ${
                     isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
@@ -190,6 +204,18 @@ export function PartnersSection() {
                       <p className="text-base text-muted-foreground leading-relaxed">
                         {p.description}
                       </p>
+                      {"link" in p && (
+                        <a
+                          href={p.link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                          {p.link.linkLabel}
+                          <span aria-hidden>↗</span>
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      )}
                       <div className="mt-5 grid md:grid-cols-[1.4fr_1fr] gap-4">
                         <div>
                           <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">

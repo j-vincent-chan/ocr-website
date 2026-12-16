@@ -7,6 +7,7 @@
 import gabeImg from "@/assets/people/gabe-murphy.jpg";
 import reidImg from "@/assets/people/reid-bolus.jpg";
 import lindsayImg from "@/assets/people/lindsay-breithaupt.jpg";
+import { mndLink, vriLink } from "@/data/partner-links";
 
 export type ServiceId = "consult" | "aims" | "plan" | "peer" | "large";
 
@@ -327,7 +328,7 @@ export const testimonials = {
   ],
 };
 
-export type PartnerId = "immunox" | "dc" | "ighs" | "iha" | "neuro";
+export type PartnerId = "immunox" | "dc" | "ighs" | "iha" | "neuro" | "vri";
 
 export const partners: { id: PartnerId; name: string; since: string; url: string }[] = [
   {
@@ -358,7 +359,13 @@ export const partners: { id: PartnerId; name: string; since: string; url: string
     id: "neuro",
     name: "Mechanisms of Neurological Disorders",
     since: "Partner since 2026",
-    url: "https://neurology.ucsf.edu/mechanisms-neurological-disorders",
+    url: mndLink.href,
+  },
+  {
+    id: "vri",
+    name: "Vitalant Research Institute",
+    since: "Partner from January 2027",
+    url: vriLink.href,
   },
 ];
 
