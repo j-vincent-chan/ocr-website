@@ -4,14 +4,22 @@ import { OPEN_POSITIONS } from "@/components/site/open-positions";
 
 const DISPATCH_SPOTLIGHT = {
   category: "Spotlight",
-  date: "Nov 2026",
+  date: "Dec 2026",
   title:
-    "OCR welcomes Mechanisms of Neurological Disorders as its newest research development partner",
-  desc: "OCR is partnering with MND on a one-year pilot that gives investigators priority access to Specific Aims development and review, with support also available for R01 and equivalent applications. The collaboration is designed to strengthen MND grant submissions and test a model centered on early framing support.",
+    "OCR welcomes Vitalant Research Institute as its newest research development partner",
+  desc: "Our partnership begins in January 2027. We look forward to working with the institute’s researchers, who study how to protect blood donors’ health and make transfusions safer for patients.",
+  href: "https://research.vitalant.org/",
+  linkLabel: "Visit Vitalant Research Institute",
 } as const;
 
 /* Newest first — the top items get full cards, the rest collapse into brief rows. */
 const DISPATCH_ITEMS = [
+  {
+    category: "Spotlight",
+    date: "Nov 2026",
+    title: "OCR partners with Mechanisms of Neurological Disorders on research development",
+    desc: "OCR is partnering with MND on a one-year pilot that gives investigators priority access to Specific Aims development and review, with support also available for R01 and equivalent applications. The collaboration is designed to strengthen MND grant submissions and test a model centered on early framing support.",
+  },
   {
     category: "Open role",
     date: "Oct 2026",
@@ -96,6 +104,7 @@ function DispatchCard({
   title,
   desc,
   href,
+  linkLabel,
   featured = false,
   className = "",
 }: {
@@ -105,6 +114,7 @@ function DispatchCard({
   desc: string;
   /** Omit until a dispatch has a destination — cards render as non-links. */
   href?: string;
+  linkLabel?: string;
   featured?: boolean;
   className?: string;
 }) {
@@ -225,7 +235,7 @@ function DispatchCard({
         </p>
         {isLink && !featured ? (
           <span className="mt-5 text-sm font-medium text-white/70 inline-flex items-center gap-1.5 group-hover:text-white transition">
-            Learn more
+            {linkLabel ?? "Learn more"}
             <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
               →
             </span>
@@ -234,7 +244,7 @@ function DispatchCard({
       </div>
       {featured && isLink && (
         <span className="relative mt-8 text-sm font-medium text-white/80 inline-flex items-center gap-1.5 group-hover:text-white transition">
-          Read the dispatch
+          {linkLabel ?? "Read the dispatch"}
           <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
             →
           </span>
@@ -349,14 +359,7 @@ export function OcrDispatch() {
 
         <div className="grid lg:grid-cols-12 gap-5 items-stretch">
           <div className={`flex ${sideItems.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}`}>
-            <DispatchCard
-              className="flex-1"
-              featured
-              category={DISPATCH_SPOTLIGHT.category}
-              date={DISPATCH_SPOTLIGHT.date}
-              title={DISPATCH_SPOTLIGHT.title}
-              desc={DISPATCH_SPOTLIGHT.desc}
-            />
+            <DispatchCard className="flex-1" featured {...DISPATCH_SPOTLIGHT} />
           </div>
           {sideItems.length > 0 && (
             <div className="lg:col-span-5 flex flex-col gap-5">
