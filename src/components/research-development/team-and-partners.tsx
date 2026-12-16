@@ -8,7 +8,6 @@ import {
   strategists,
   teamCopy,
   type PartnerId,
-  type Strategist,
 } from "@/data/research-development";
 import { joinList, TRANSITION, tint } from "./lib";
 import { Arrow, Eyebrow } from "./primitives";
@@ -17,16 +16,15 @@ import { Arrow, Eyebrow } from "./primitives";
 type Focus = `p:${string}` | null;
 
 const ownersOf = (id: PartnerId) => strategists.filter((p) => p.partners.includes(id));
-const shortName = (p: Strategist) => (p.id === "open" ? "Our open position" : p.name.split(",")[0]);
 const partnerName = (id: PartnerId) => partners.find((q) => q.id === id)?.name ?? id;
 
 function hintFor(focus: Focus): string {
   const p = focus ? strategists.find((x) => `p:${x.id}` === focus) : undefined;
   if (!p) return teamCopy.hint;
-  const names = p.partners.map(partnerName);
-  const verb = p.id === "open" ? "will support" : "supports";
-  const list = p.hintExtra ? `${names.join(", ")}, ${p.hintExtra}` : joinList(names);
-  return `${shortName(p)} ${verb} ${list}.`;
+  const institutes = joinList(p.partners.map(partnerName));
+  return p.id === "open"
+    ? `The new strategist will support the ${institutes}.`
+    : `${p.name.split(",")[0]} supports ${institutes}.`;
 }
 
 /**
@@ -93,6 +91,9 @@ export function TeamAndPartners() {
                     {p.name}
                   </div>
                   <div className="mt-0.5 text-xs text-ink-muted">{p.role}</div>
+                  {p.id === "open" && (
+                    <p className="mt-1.5 text-xs text-ink">Will support IGHS and VRI.</p>
+                  )}
                 </div>
               ))}
             </div>

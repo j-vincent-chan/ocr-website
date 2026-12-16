@@ -157,7 +157,11 @@ function SchedulerCard() {
                 </div>
                 <div className="font-display text-xl leading-tight text-ink">{strategist.name}</div>
                 <div className="mt-0.5 text-[13px]" style={{ color: strategist.textColor }}>
-                  {instituteName ? `Supports ${instituteName}` : booking.card.nonPartnerNote}
+                  {choice === "vri"
+                    ? `Booking contact for ${instituteName} while we’re hiring`
+                    : instituteName
+                      ? `Supports ${instituteName}`
+                      : booking.card.nonPartnerNote}
                 </div>
               </div>
             </div>

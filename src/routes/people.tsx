@@ -117,7 +117,7 @@ const TEAM: Person[] = [
     name: "Open Position",
     role: "Research Development Strategist",
     arms: ["Research Development"],
-    bio: "Joining as we expand support for IGHS and engage with additional partners. We're hiring.",
+    bio: OPEN_POSITIONS.researchDevelopmentStrategist.description,
     accent: "var(--coral)",
     applyHref: OPEN_POSITIONS.researchDevelopmentStrategist.href,
   },

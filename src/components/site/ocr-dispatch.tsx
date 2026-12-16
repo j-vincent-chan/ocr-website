@@ -25,7 +25,7 @@ const DISPATCH_ITEMS = [
     category: "Open role",
     date: "Oct 2026",
     title: `OCR is hiring a ${OPEN_POSITIONS.researchDevelopmentStrategist.title}`,
-    desc: "Join the team that helps UCSF investigators find the right opportunity, sharpen proposals, and move ambitious research programs toward funding.",
+    desc: OPEN_POSITIONS.researchDevelopmentStrategist.description,
     href: OPEN_POSITIONS.researchDevelopmentStrategist.href,
   },
   {

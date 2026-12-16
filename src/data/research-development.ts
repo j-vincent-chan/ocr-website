@@ -7,6 +7,7 @@
 import gabeImg from "@/assets/people/gabe-murphy.jpg";
 import reidImg from "@/assets/people/reid-bolus.jpg";
 import lindsayImg from "@/assets/people/lindsay-breithaupt.jpg";
+import { OPEN_POSITIONS } from "@/components/site/open-positions";
 import { mndLink, vriLink } from "@/data/partner-links";
 
 export type ServiceId = "consult" | "aims" | "plan" | "peer" | "large";
@@ -379,7 +380,6 @@ export type Strategist = {
   color: string;
   textColor: string;
   partners: PartnerId[];
-  hintExtra?: string;
 };
 
 // TODO (OCR open item 5): confirm which strategist covers the Institute for Health and Aging, if not Lindsay.
@@ -421,12 +421,11 @@ export const strategists: Strategist[] = [
     id: "open",
     name: "Open position",
     role: "Research development strategist",
-    bio: "Will support the Institute for Global Health Sciences and a new partner, and help develop the Grantwriting Academy. We are hiring.",
+    bio: OPEN_POSITIONS.researchDevelopmentStrategist.description,
     photo: null,
     color: "oklch(0.84 0.16 85)",
     textColor: "oklch(0.55 0.14 75)",
-    partners: ["ighs"],
-    hintExtra: "a new partner (pending), and help develop the Grantwriting Academy",
+    partners: ["ighs", "vri"],
   },
 ];
 

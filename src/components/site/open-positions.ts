@@ -4,6 +4,8 @@ const roleInquiryHref = (subject: string) =>
 export const OPEN_POSITIONS = {
   researchDevelopmentStrategist: {
     title: "Research Development Strategist",
+    description:
+      "The new strategist will support researchers at the Institute for Global Health Sciences and Vitalant Research Institute. They’ll also help develop the Grantwriting Academy.",
     href: roleInquiryHref("Research Development Strategist position"),
   },
   immunoxCommunityManager: {
